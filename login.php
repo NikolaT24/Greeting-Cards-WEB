@@ -11,7 +11,7 @@
     <div class="container d-flex justify-content-center align-items-center min-vh-100">
         <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
             <h3 class="mb-3 text-center">Вход</h3>
-            <form action="process_login.php" method="POST">
+            <form action="process_login.php" method="POST" onsubmit="return validateLogin()">
                 <div class="mb-3">
                     <label for="username" class="form-label">Потребителско име</label>
                     <input type="text" class="form-control" id="username" name="username" placeholder="Въведи име" required>
@@ -27,5 +27,6 @@
             </form>
         </div>
     </div>
+<script src="js/validate.js"></script>
 </body>
 </html>

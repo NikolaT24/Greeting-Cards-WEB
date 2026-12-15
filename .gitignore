@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.local.php
+*.log
+.vscode/
+.idea/
+.DS_Store
+.test-tools/
+node_modules/
+vendor/
+card-preset*.csv
+recipients*.csv

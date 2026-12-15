@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Масово изпращане на картички</title>
-    <link rel="stylesheet" href="bulk-send.css">
+    <link rel="stylesheet" href="bulk_send.css">
 </head>
 <body>
     <header class="grid-container">
@@ -13,7 +13,7 @@
         <nav>
             <a href="homepage.html">Начало</a>
             <a href="create-card.html">Създай картичка</a>
-            <a href="bulk-send.html">Масово изпращане</a>
+            <a href="bulk_send.html">Масово изпращане</a>
         </nav>
     </header>
     <div style="height: 120px;"></div> <!-- За да не се скрива съдържанието под фиксирания header -->
@@ -46,8 +46,8 @@
             <h2>3. Избор на шаблон за картичка</h2>
             <div id="templateSelector" class="template-selector">
                 <label>
-                    <input type="radio" name="template" value="template1.jpg" checked>
-                    <img src="templates/template1.jpg" alt="Шаблон 1" crossorigin="anonymous">
+                    <input type="radio" name="template" value="template4.jpg" checked>
+                    <img src="templates/template4.jpg" alt="Шаблон 1" crossorigin="anonymous">
                 </label>
                 <label>
                     <input type="radio" name="template" value="template2.jpg">
@@ -79,7 +79,8 @@
         </section>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-        <script src="bulk-send.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+        <script src="js/bulk_send.js"></script>
     </main>
 </body>
 </html>

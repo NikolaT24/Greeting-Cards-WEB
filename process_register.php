@@ -1,7 +1,25 @@
 <?php
-require 'config.php';
 
-$username = $_POST['username'];
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    http_response_code(405);
+    exit;
+}
+if (!is_string($_POST['username'] ?? null) || trim($_POST['username']) === '' ||
+    !is_string($_POST['password'] ?? null) || $_POST['password'] === '') {
+    http_response_code(400);
+    exit('Попълнете задължителните полета.');
+}
+
+if (!filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL) ||
+    !preg_match('/^.{6,}$/us', $_POST['password']) ||
+    ($_POST['confirm_password'] ?? null) !== $_POST['password']) {
+    http_response_code(400);
+    exit('Проверете имейла и двете полета за парола.');
+}
+require __DIR__ . '/config.php';
+
+$username = trim($_POST['username']);
 $email = $_POST['email'];
 $password = $_POST['password'];
 

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Създай картичка</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="card_builder.css" />
 </head>
 
 <!-- за CSV -->
@@ -23,7 +24,7 @@
     <nav>
       <a href="homepage.html">Начало</a>
       <a href="create-card.html">Създай картичка</a>
-	  <a href="bulk-send.html">Масово изпращане</a>
+	  <a href="bulk_send.html">Масово изпращане</a>
     </nav>
   </header>
 
@@ -83,12 +84,10 @@
       <button type="button" data-pos="center">Център</button>
       <button type="button" data-pos="bottom">Долу</button>
 	  <!--card-->
-		</div class="pos-btns">
+		</div>
 		<label for="bgColor">Цвят на картичката</label>
 		<input type="color" id="bgColor" value="#ffe0e6">
-		</div>
-    </div>
-  </div>	
+  </div>
 
 
   <!-- 5. Decoration image -->
@@ -119,7 +118,7 @@
     <label for="imgSize">Размер на изображението (%)</label>
     <input type="range" id="imgSize" min="20" max="180" value="60">
   </div>
-  
+
   <!-- 6. Stickers (multiple) -->
 <div class="form-group">
   <label>Стикери</label>
@@ -166,7 +165,7 @@
   <button id="delStickerBtn" type="button" title="Премахни стикера">🗑️</button>
 </div>
 
-  
+
   <!-- 6. Card size -->
 <div class="form-group">
   <label for="cardW">Ширина (px)</label>
@@ -186,10 +185,10 @@
   </div>
 </section>
   </main>
-  
+
   <!-- === CSV upload === -->
 <div class="form-group">
-  <label for="csvInput"><strong>Импортирай CSV</strong></label>
+  <label for="csvInput"><strong>Зареди дизайн от CSV</strong></label>
   <input type="file" id="csvInput" accept=".csv">
 </div>
 
@@ -200,14 +199,9 @@
   <!-- ===== FOOTER ===== -->
   <footer>
     <p>&copy; 2025 Система за поздравителни картички</p>
-    <nav>
-      <a href="help.html">Помощ</a>
-      <a href="contact.html">Контакти</a>
-      <a href="about.html">За нас</a>
-      <a href="privacy-policy.html">Политика за поверителност</a>
-    </nav>
+    <nav><a href="homepage.html">Начало</a> <a href="create-card.html">Създай картичка</a> <a href="bulk_send.html">Масово изпращане</a></nav>
   </footer>
 
-  <script src="card-builder.js"></script>
+  <script src="js/card_builder.js"></script>
 </body>
 </html>
