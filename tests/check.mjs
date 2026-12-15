@@ -66,6 +66,7 @@ const header = 'име, имейл, пожелание\n';
 const line = 'Ada,ada@example.org,';
 const valid = line + '"Hello, ""Ada""!"';
 assert.equal(parse(read('examples/recipients.csv')).length, 7);
+assert.equal(parse(header + 'Ada,ada@123.example.org,Hello')[0][1], 'ada@123.example.org');
 assert.equal(parse('\uFEFF' + header + valid)[0][2], 'Hello, "Ada"!');
 assert.equal(parse(header + line + '🌼'.repeat(200))[0][2], '🌼'.repeat(200));
 for (const bad of [
@@ -76,6 +77,8 @@ for (const bad of [
   header + 'Ada',
   header + 'Ada,a..b@example.org,Hello',
   header + 'Ada,ada@example..org,Hello',
+  header + valid + '\nBob,bob@example.123,Welcome',
+  header + valid + '\nBob,bob@example.3d,Welcome',
   header + valid + ',extra',
   header + line + '"unfinished',
   header + valid + '\nBob,invalid,Welcome',

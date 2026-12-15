@@ -9,6 +9,8 @@ export function validEmail(value) {
   return (
     local.split('.').every((part) => /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+$/i.test(part)) &&
     labels.length > 1 &&
+    // Match PHP's FILTER_VALIDATE_EMAIL before sending any row in a batch.
+    /^[a-z]/i.test(labels.at(-1)) &&
     labels.every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))
   );
 }

@@ -316,7 +316,7 @@ function presetNumber(raw, input) {
 function parsePreset(row, batch) {
   const email = (row.email || '').trim();
   if (batch && !validEmail(email)) throw new Error('Невалиден имейл.');
-  if (/[\r\n]/.test(row.subject || '')) throw new Error('Невалидна тема.');
+  if (/[\r\n\0]/.test(row.subject || '')) throw new Error('Невалидна тема.');
   const family = row.font || font.options[0].value;
   const color = row.bgColor || background.defaultValue;
   const pos = row.pos || positions.center;

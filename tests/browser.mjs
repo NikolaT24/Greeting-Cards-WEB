@@ -141,6 +141,10 @@ async function editor(page) {
     'email,message,image\nada@example.org,Hello,\nsam@example.org,Welcome,not-an-image',
   );
   await handleDialog(page, () => page.setInputFiles('#csvInput', invalid), 'alert');
+  for (const row of ['sam@example.3d,Hi', 'sam@example.org,Bad\0subject']) {
+    const badBatch = csv('email,subject,message\nada@example.org,Hi,Hello\n' + row + ',Welcome');
+    await handleDialog(page, () => page.setInputFiles('#csvInput', badBatch), 'alert');
+  }
   assert.equal(await page.inputValue('#msgInput'), message);
 
   await page.setViewportSize({ width: 320, height: 760 });
