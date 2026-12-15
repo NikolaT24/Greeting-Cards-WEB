@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Масово изпращане на картички</title>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/bulk_send.css" />
+    <script defer src="vendor/papaparse.min.js"></script>
+    <script defer src="vendor/html2canvas.min.js"></script>
+    <script type="module" src="js/bulk_send.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="img/site/logo.jpeg" alt="" width="150" />
+      <h1>Система за поздравителни картички</h1>
+      <nav>
+        <a href="homepage.html">Начало</a>
+        <a href="create-card.html">Създай картичка</a>
+        <a href="bulk_send.html" aria-current="page">Масово изпращане</a>
+      </nav>
+    </header>
+    <main>
+      <section class="step-section active" id="step1">
+        <h2 tabindex="-1">1. Качи CSV файл с получатели</h2>
+        <p>Първият ред трябва да е <strong>име,имейл,пожелание</strong>.</p>
+        <p>
+          Добави поне един получател. Използвай UTF-8 и постави в кавички пожеланията със запетаи.
+          Максимум 200 знака на пожелание.
+        </p>
+        <label for="csvFile">Списък с получатели</label>
+        <input type="file" id="csvFile" accept=".csv,text/csv" />
+        <p id="errorMsg" role="alert" hidden></p>
+      </section>
+      <section class="step-section" id="step2" hidden>
+        <button id="backToStep1Btn" class="back-arrow" type="button">← Към файла</button>
+        <h2 tabindex="-1">2. Преглед на данните</h2>
+        <table id="previewTable">
+          <thead>
+            <tr>
+              <th scope="col">Име</th>
+              <th scope="col">Имейл</th>
+              <th scope="col">Пожелание</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <nav id="pagination" aria-label="Страници"></nav>
+        <button id="toStep3Btn">Продължи</button>
+      </section>
+      <section class="step-section" id="step3" hidden>
+        <button id="backToStep2Btn" class="back-arrow" type="button">← Към списъка</button>
+        <h2 tabindex="-1">3. Избор на шаблон за картичка</h2>
+        <fieldset id="templateSelector">
+          <legend>Шаблон за всички картички</legend>
+          <label
+            ><input type="radio" name="template" value="template4.jpg" checked /><img
+              src="img/templates/template4.jpg"
+              alt="Шаблон 1"
+          /></label>
+          <label
+            ><input type="radio" name="template" value="template2.jpg" /><img
+              src="img/templates/template2.jpg"
+              alt="Шаблон 2"
+          /></label>
+          <label
+            ><input type="radio" name="template" value="template3.jpg" /><img
+              src="img/templates/template3.jpg"
+              alt="Шаблон 3"
+          /></label>
+        </fieldset>
+        <div id="cardViewer">
+          <div id="singleCardContainer"></div>
+          <div class="pager">
+            <button id="prevBtn">❮ Предишна</button>
+            <span id="cardIndexInfo" aria-live="polite"></span>
+            <button id="nextBtn">Следваща ❯</button>
+          </div>
+        </div>
+        <div id="progressContainer" hidden>
+          <label for="progressBar">Изпращане на картички</label>
+          <progress id="progressBar" value="0" max="1"></progress>
+          <p id="progressText" role="status"></p>
+        </div>
+        <button id="sendAllBtn" disabled>Изпрати всички картички</button>
+      </section>
+    </main>
+  </body>
+</html>

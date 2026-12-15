@@ -1,0 +1,126 @@
+.card-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+  gap: 28px;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.preview-column {
+  align-self: start;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow: auto;
+  padding-bottom: 16px;
+}
+.card-preview {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  background: #ffe0e6;
+  color: #333745;
+  text-align: center;
+  box-shadow: 0 4px 18px #52223722;
+}
+.text-el,
+.img-el {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.text-el {
+  width: 90%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.img-el {
+  width: 60%;
+}
+.hidden,
+.form-group[hidden] {
+  display: none;
+}
+.sticker-el {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+}
+.sticker-el:active {
+  cursor: grabbing;
+}
+.sticker-el.selected {
+  outline: 2px dashed #8b275c;
+}
+.sticker-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+}
+.sticker-gallery button {
+  padding: 2px;
+  background: white;
+  border: 1px solid #e6bed5;
+  border-radius: 6px;
+}
+.sticker-gallery button:is(:hover, :focus-visible) {
+  border-color: #8b275c;
+}
+.sticker-gallery img {
+  width: 100%;
+  height: 48px;
+  display: block;
+  object-fit: contain;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px auto;
+  max-width: 460px;
+  text-align: left;
+}
+.controls-column,
+.form-group > * {
+  min-width: 0;
+}
+.form-group :is(input, select, textarea) {
+  max-width: 100%;
+  font: inherit;
+  padding: 6px;
+}
+.form-group input[type='color'] {
+  height: 2.5rem;
+  padding: 2px;
+}
+.form-group textarea {
+  resize: vertical;
+}
+.action-btns,
+.pos-btns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.action-btns button {
+  width: auto;
+  height: auto;
+  padding: 10px 14px;
+  font-size: 1rem;
+}
+#bulkStatus {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media (max-width: 800px) {
+  .card-builder {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .preview-column {
+    position: static;
+    max-height: none;
+  }
+}

@@ -1,0 +1,156 @@
+main {
+  max-width: 860px;
+  padding: 1rem;
+  margin: 1rem auto;
+}
+.step-section {
+  background: white;
+  padding: clamp(0.85rem, 3vw, 2rem);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px #a71c5010;
+}
+h2 {
+  font-size: clamp(1.3rem, 4vw, 1.65rem);
+  overflow-wrap: anywhere;
+}
+p {
+  max-width: 50ch;
+  margin: 1rem auto;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#step1 label {
+  display: block;
+  font-weight: bold;
+  margin-top: 2rem;
+}
+#csvFile {
+  max-width: 100%;
+  margin-top: 0.75rem;
+}
+#errorMsg {
+  color: #962043;
+}
+.back-arrow {
+  display: block;
+  background: var(--paper);
+  color: var(--accent);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+th,
+td {
+  padding: clamp(0.3rem, 1.1vw, 0.8rem);
+  text-align: left;
+  border: 1px solid #e6ccd5;
+  overflow-wrap: anywhere;
+}
+th {
+  background: var(--paper);
+}
+th:first-child {
+  width: 24%;
+}
+th:last-child {
+  width: 40%;
+}
+#pagination {
+  gap: 0.4rem;
+  margin: 1.25rem 0;
+  align-items: center;
+}
+#pagination button {
+  padding: 0.6rem;
+  min-width: 2.4rem;
+}
+#pagination button.active {
+  background: var(--ink);
+  opacity: 1;
+}
+#templateSelector {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+#templateSelector label {
+  position: relative;
+  display: inline-block;
+  width: min(29%, 128px);
+  margin: 0.75rem 1%;
+  cursor: pointer;
+}
+#templateSelector input {
+  position: absolute;
+  width: 1px;
+  opacity: 0;
+}
+#templateSelector img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  border: 3px solid transparent;
+  border-radius: 0.65rem;
+}
+#templateSelector input:checked + img {
+  border-color: var(--accent);
+}
+#templateSelector input:focus-visible + img {
+  outline: 3px solid #4742a4;
+  outline-offset: 3px;
+}
+.card {
+  width: min(100%, 430px);
+  aspect-ratio: 8/5;
+  padding: 1rem;
+  background: var(--paper) center / cover no-repeat;
+  border: 2px solid var(--pink);
+  border-radius: 1rem;
+  margin: 1rem auto;
+  display: grid;
+  place-items: center;
+}
+.card h2 {
+  font-size: clamp(0.95rem, 3vw, 1.2rem);
+  margin: 0;
+  max-width: 100%;
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: center;
+}
+.pager button {
+  padding: 0.65rem 0.5rem;
+  color: var(--accent);
+  background: var(--paper);
+}
+#progressContainer {
+  margin-top: 1.5rem;
+}
+progress {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  accent-color: var(--accent);
+}
+#sendAllBtn {
+  margin-top: 1.25rem;
+}
+@media (max-width: 500px) {
+  main {
+    padding: 0.4rem;
+  }
+  .pager {
+    font-size: 0.88rem;
+  }
+  table {
+    font-size: 0.9rem;
+  }
+}

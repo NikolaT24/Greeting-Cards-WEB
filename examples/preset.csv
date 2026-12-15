@@ -1,0 +1,4 @@
+email,subject,message,font,fontSize,bgColor,cardW,cardH,image,imgSize,pos,stickers
+guest1@example.org,Честит рожден ден,"Да си жив и здрав!
+
+С обич, от всички нас.",Trebuchet MS,16,#70b6c7,560,422,img/deco-birthday.png,95,85%,"stk-heart.png@364,306,46;stk-gift.png@108,316,80;stk-partyhat.png@363,260,54"

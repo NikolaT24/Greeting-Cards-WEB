@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Създай картичка</title>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/card_builder.css" />
+    <script defer src="vendor/papaparse.min.js"></script>
+    <script defer src="vendor/dom-to-image-more.min.js"></script>
+    <script type="module" src="js/card_builder.js"></script>
+  </head>
+  <body>
+    <header class="grid-container">
+      <img src="img/site/logo.jpeg" alt="лого" width="150" />
+      <h1>Система за поздравителни картички</h1>
+      <nav>
+        <a href="homepage.html">Начало</a>
+        <a href="create-card.html">Създай картичка</a>
+        <a href="bulk_send.html">Масово изпращане</a>
+      </nav>
+    </header>
+
+    <main class="card-builder">
+      <section class="preview-column wide" aria-label="Преглед на картичката" tabindex="0">
+        <h2>Преглед</h2>
+        <div id="cardPreview" class="card-preview">
+          <img id="cardImg" src="img/decorations/deco-love.png" alt="декорация" class="img-el hidden" />
+          <div id="cardText" class="text-el">Happy Birthday!</div>
+        </div>
+      </section>
+
+      <section class="controls-column">
+        <h2>Персонализиране</h2>
+
+        <div class="form-group">
+          <label for="recipientEmail">Имейл на получателя</label>
+          <input type="email" id="recipientEmail" autocomplete="off" placeholder="ivan@example.com" />
+
+          <label for="subjectInput">Тема</label>
+          <input type="text" id="subjectInput" placeholder="Персонална картичка" />
+        </div>
+
+        <div class="form-group">
+          <label for="msgInput">Текст на картичката</label>
+          <textarea id="msgInput" rows="2">Happy Birthday!</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="fontSelect">Шрифт</label>
+          <select id="fontSelect">
+            <option value="Trebuchet MS">Trebuchet MS</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Arial">Arial</option>
+            <option value="'Times New Roman'">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Impact">Impact</option>
+          </select>
+
+          <label for="fontSize">Размер (px)</label>
+          <input type="number" id="fontSize" min="10" max="48" value="16" />
+        </div>
+
+        <div class="form-group">
+          <span id="positionLabel">Позиция на текста</span>
+          <div class="pos-btns" role="group" aria-labelledby="positionLabel">
+            <button type="button" data-pos="top">Горе</button>
+            <button type="button" data-pos="center">Център</button>
+            <button type="button" data-pos="bottom">Долу</button>
+          </div>
+          <label for="bgColor">Цвят на картичката</label>
+          <input type="color" id="bgColor" value="#ffe0e6" />
+        </div>
+
+        <div class="form-group">
+          <label for="imgSelect">Изображение</label>
+          <select id="imgSelect">
+            <option value="">— без —</option>
+            <option value="img/decorations/deco-christmas.png">Коледа</option>
+            <option value="img/decorations/deco-flowers.png">Цветя</option>
+            <option value="img/decorations/deco-love.png">Обич</option>
+            <option value="img/decorations/deco-template.png">Есен Картинка</option>
+            <option value="img/decorations/deco-birthday.png">Рожден ден 1</option>
+            <option value="img/decorations/deco-birthday2.png">Рожден ден 2</option>
+            <option value="img/decorations/deco-card.png">Картичка</option>
+            <option value="img/decorations/deco-fall.png">Есен</option>
+            <option value="img/decorations/deco-flowerpattern.png">Цветен фон</option>
+            <option value="img/decorations/deco-hearts.png">Сърца</option>
+            <option value="img/decorations/deco-kids.png">Детски</option>
+            <option value="img/decorations/deco-leaves.png">Листа</option>
+            <option value="img/decorations/deco-lovecloud.png">Облачна обич</option>
+            <option value="img/decorations/deco-summer.png">Лято</option>
+            <option value="img/decorations/deco-thankyou.png">Благодаря</option>
+            <option value="img/decorations/deco-valentine.png">Свети Валентин</option>
+            <option value="img/decorations/deco-wedding.png">Сватба</option>
+            <option value="img/decorations/deco-winter.png">Зима</option>
+          </select>
+
+          <label for="imgSize">Размер на изображението (%)</label>
+          <input type="range" id="imgSize" min="20" max="180" value="60" />
+        </div>
+
+        <div class="form-group">
+          <span id="galleryTitle">Стикери</span>
+          <div id="stickerGallery" class="sticker-gallery" role="group" aria-labelledby="galleryTitle">
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-heart.png" alt="сърце" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-heart2.png" alt="сърце 2" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-arrow.png" alt="стрела" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-baby.png" alt="бебе" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-balloons.png" alt="балони" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-balloons2.png" alt="балони 2" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-bear.png" alt="меченце" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-bell.png" alt="звънец" />
+            </button>
+            <button type="button">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/stickers/stk-birthday.png"
+                alt="честит рожден ден"
+              />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-candy.png" alt="бонбон" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-cap.png" alt="шапка абсолвент" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-champagne.png" alt="шампанско" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-confetti.png" alt="конфети" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-congrats.png" alt="поздрав" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-flowers1.png" alt="цветя 1" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-flowers2.png" alt="цветя 2" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-gift.png" alt="подарък" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-iloveu.png" alt="обичам те" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-kiss.png" alt="целувка" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-lion.svg" alt="лъв" />
+            </button>
+            <button type="button">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="img/stickers/stk-loveletter.png"
+                alt="любовно писмо"
+              />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-meme.png" alt="меме" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-mosque.png" alt="джамия" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-partyhat.png" alt="парти шапка" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-rainbow.png" alt="дъга" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-roses.png" alt="рози" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-spark.png" alt="блясък" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-star.png" alt="звезда" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-thankyou.png" alt="благодаря" />
+            </button>
+            <button type="button">
+              <img loading="lazy" decoding="async" src="img/stickers/stk-tree.png" alt="елха" />
+            </button>
+          </div>
+          <small>Избери стикер и го премести с мишката, с пръст или със стрелките на клавиатурата.</small>
+        </div>
+
+        <div id="stickerSizeBlock" class="form-group" hidden>
+          <label for="stickerSize">Размер на избрания стикер (%)</label>
+          <input type="range" id="stickerSize" min="20" max="400" value="100" />
+          <button id="delStickerBtn" type="button" aria-label="Премахни стикера" title="Премахни стикера">
+            🗑️
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="cardW">Ширина (px)</label>
+          <input type="number" id="cardW" min="200" max="800" value="450" />
+
+          <label for="cardH">Височина (px)</label>
+          <input type="number" id="cardH" min="250" max="1000" value="600" />
+        </div>
+
+        <div class="action-btns center">
+          <button id="saveBtn" class="small-btn">💾 Запиши</button>
+          <button id="sendBtn" class="small-btn">📧 Изпрати</button>
+          <button id="saveCsvBtn" class="small-btn">Запази CSV</button>
+        </div>
+        <div class="form-group">
+          <label for="csvInput"><strong>Зареди дизайн от CSV</strong></label>
+          <input type="file" id="csvInput" accept=".csv,text/csv" aria-describedby="csvHint" />
+          <small id="csvHint">
+            Един ред зарежда дизайн. При няколко реда ще се поиска потвърждение за изпращане.
+          </small>
+        </div>
+
+        <div id="bulkStatus" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Система за поздравителни картички</p>
+      <nav>
+        <a href="homepage.html">Начало</a>
+        <a href="create-card.html">Създай картичка</a>
+        <a href="bulk_send.html">Масово изпращане</a>
+      </nav>
+    </footer>
+  </body>
+</html>

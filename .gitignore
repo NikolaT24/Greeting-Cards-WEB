@@ -1,13 +1,23 @@
+# Private settings and local exports
 .env
 .env.*
 !.env.example
 *.local.php
 *.log
+card-preset*.csv
+recipients*.csv
+!examples/recipients.csv
+
+# Generated browser assets and dependencies
+/public/vendor/
+/vendor/
+/node_modules/
+/test-results/
+/playwright-report/
+
+# Editor and OS metadata
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
 .test-tools/
-node_modules/
-vendor/
-card-preset*.csv
-recipients*.csv

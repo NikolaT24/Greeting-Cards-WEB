@@ -1,0 +1,25 @@
+{
+  "name": "greeting-cards-web",
+  "private": true,
+  "description": "Design, export and preview greeting cards in a browser.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && php -S 127.0.0.1:8080 -t public",
+    "test": "npm run build && node tests/check.mjs",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "test:accounts": "node tests/accounts.mjs"
+  },
+  "dependencies": {
+    "dom-to-image-more": "3.11.0",
+    "html2canvas": "1.4.1",
+    "papaparse": "5.7.2"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "postcss": "8.5.35"
+  },
+  "type": "module"
+}

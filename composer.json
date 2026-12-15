@@ -1,0 +1,16 @@
+{
+    "name": "nikolat24/greeting-cards",
+    "description": "Browser-based greeting card editor with optional SMTP delivery and accounts.",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "phpmailer/phpmailer": "^7.0"
+    },
+    "suggest": {
+        "ext-mysqli": "Used for optional local user accounts",
+        "ext-openssl": "Required for STARTTLS delivery"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

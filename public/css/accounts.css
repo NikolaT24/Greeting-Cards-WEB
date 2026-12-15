@@ -1,0 +1,75 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1rem;
+  background: #ffeff2 url('../img/site/background.png') center / cover no-repeat fixed;
+  color: #333745;
+  font: 1rem/1.5 'Trebuchet MS', Arial, sans-serif;
+}
+
+main {
+  width: min(100%, 25rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 0.6rem 2rem #52223735;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 1rem 0;
+  gap: 0.35rem;
+}
+
+label:not(:first-of-type) {
+  margin-top: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid #867781;
+}
+
+button {
+  cursor: pointer;
+  margin-top: 0.85rem;
+  background: #79224b;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #541334;
+}
+
+a {
+  display: block;
+  padding-block: 0.4rem;
+  color: #79224b;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid #903b69;
+  outline-offset: 2px;
+}

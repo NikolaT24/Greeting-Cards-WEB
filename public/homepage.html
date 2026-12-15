@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Начална страница</title>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/homepage.css" />
+    <script defer src="js/homepage.js"></script>
+  </head>
+  <body>
+    <header class="grid-container">
+      <img src="img/site/logo.jpeg" alt="" width="150" />
+      <h1>Система за поздравителни картички</h1>
+      <nav>
+        <a href="homepage.html">Начало</a>
+        <a href="create-card.html">Създай картичка</a>
+        <a href="bulk_send.html">Масово изпращане</a>
+      </nav>
+    </header>
+    <img src="img/site/wallpaper5.jpg" alt="" class="top-image" />
+
+    <main>
+      <section class="hero">
+        <div class="box">
+          <h2>Създай персонализирана картичка за всеки повод</h2>
+          <p>Бързо, лесно и с любов. Избери дизайн, добави послание и изпрати с едно кликване.</p>
+        </div>
+
+        <div class="box">
+          <h2>Защо поздравителните картички са готини?</h2>
+          <p>
+            Поздравителните картички са забавен и мил начин да покажеш на някого, че те е грижа за
+            неговия рожден ден, имен ден, празник или друг повод.
+          </p>
+        </div>
+      </section>
+      <section class="features">
+        <h2>Какво предлагаме</h2>
+        <div class="features-grid">
+          <a href="create-card.html" class="big-btn bg3">
+            <div class="bg-blur"></div>
+            <span class="btn-text">📃 Създай картичка от нулата</span>
+          </a>
+
+          <a href="bulk_send.html" class="big-btn bg2">
+            <div class="bg-blur"></div>
+            <span class="btn-text">📩 Изпращане по имейл</span>
+          </a>
+        </div>
+      </section>
+      <section>
+        <h2>Примерни картички</h2>
+        <div class="slideshow-container">
+          <img class="slide" src="img/site/card1.png" alt="Картичка 1" />
+          <img class="slide" hidden src="img/site/card2.png" alt="Картичка 2" />
+          <img class="slide" hidden src="img/site/card3.png" alt="Картичка 3" />
+          <img class="slide" hidden src="img/site/card4.png" alt="Картичка 4" />
+
+          <button class="prev" type="button" aria-label="Предишна картичка">&#10094;</button>
+          <button class="next" type="button" aria-label="Следваща картичка">&#10095;</button>
+          <button class="toggle" type="button">Пауза</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Система за поздравителни картички</p>
+      <nav>
+        <a href="homepage.html">Начало</a> <a href="create-card.html">Създай картичка</a>
+        <a href="bulk_send.html">Масово изпращане</a>
+      </nav>
+    </footer>
+  </body>
+</html>

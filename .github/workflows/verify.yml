@@ -1,17 +1,60 @@
-name: Check the card editor with delivery disabled
+name: Verify greeting cards
 on: [push, pull_request]
 permissions:
   contents: read
 
 jobs:
-  verify:
+  editor:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/check.mjs
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+      - run: npm ci
+      - run: npm test
+      - run: composer install --no-interaction --no-dev --prefer-dist
+      - run: php tests/mail.php
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:browser
+
+  accounts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      db:
+        image: mariadb:11.8
         env:
-          CARD_MAIL_ENABLED: '0'
+          MARIADB_DATABASE: greeting_cards_test
+          MARIADB_USER: card_test
+          MARIADB_PASSWORD: disposable-test-password
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli
+          coverage: none
+      - run: npm run test:accounts
+        env:
+          CARD_DB_HOST: 127.0.0.1
+          CARD_DB_PORT: ${{ job.services.db.ports[3306] }}
+          CARD_DB_NAME: greeting_cards_test
+          CARD_DB_USER: card_test
+          CARD_DB_PASSWORD: disposable-test-password

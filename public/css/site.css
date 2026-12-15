@@ -1,0 +1,102 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #333745;
+  --pink: #ffc0cb;
+  --accent: #a71c50;
+  --paper: #fff0f6;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', Arial, sans-serif;
+}
+header {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--pink);
+}
+header img {
+  width: 84px;
+  height: auto;
+  grid-row: span 2;
+}
+header h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1rem;
+}
+nav a {
+  color: inherit;
+  border-radius: 0.45rem;
+  padding: 0.55rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+nav a:hover,
+nav a:focus-visible {
+  background: var(--ink);
+  color: white;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0.5rem;
+}
+button:hover:not(:disabled) {
+  background: var(--ink);
+  color: white;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+:focus-visible {
+  outline: 3px solid #4742a4;
+  outline-offset: 3px;
+}
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+footer nav a:hover,
+footer nav a:focus-visible {
+  color: var(--pink);
+}
+@media (max-width: 700px) {
+  header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  header img {
+    display: none;
+  }
+  nav {
+    gap: 0.3rem;
+    font-size: 0.94rem;
+  }
+}
