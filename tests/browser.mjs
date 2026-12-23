@@ -174,6 +174,15 @@ async function bulk(page, submissions) {
   assert.equal(await page.isVisible('#step3'), false);
   await page.click('#backToStep1Btn');
 
+  const greeting = 'Честит празник!\nОт Ана';
+  await upload.setInputFiles(csv('име,имейл,пожелание\nAda,ada@example.org,"' + greeting + '"'));
+  await page.locator('#step2').waitFor();
+  assert.equal(await page.innerText('#previewTable tbody td:last-child'), greeting);
+  await page.click('#toStep3Btn');
+  assert.equal(await page.innerText('#card h2'), greeting);
+  await page.click('#backToStep2Btn');
+  await page.click('#backToStep1Btn');
+
   const rows = Array.from(
     { length: 7 },
     (_, i) => 'Ada' + i + ',ada' + i + '@example.org,"Hello, ""Ada"" ' + i + '!"',
