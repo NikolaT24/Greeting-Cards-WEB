@@ -51,6 +51,10 @@ td {
 th {
   background: var(--paper);
 }
+#previewTable td:last-child,
+.card h2 {
+  white-space: pre-wrap;
+}
 th:first-child {
   width: 24%;
 }
